@@ -21,11 +21,11 @@ print (20 - 100)
 
 
 schoolname = "boyslatin high school"
-age (16)
+age(16)
 
 
 
-print (age  1 += 5 )
+print ( age  1 += 5 )
 
 
 

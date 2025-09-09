@@ -37,7 +37,7 @@ False
 
 # varible = a contanier for data to create varible, we first give it a a name, then we assign it a value (data)
 
-schoolName = booyslatin
+schoolName = boyslatin
 
 
 
