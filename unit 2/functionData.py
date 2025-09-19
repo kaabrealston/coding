@@ -16,7 +16,6 @@
 #bnbRefund(19292929, 3000) #argument are real data
 
 
-
 def name_bday(name, bday):
     print('my name is' + name + 'my bday is' + bday)
 name_bday('Kaabre','November 26')
