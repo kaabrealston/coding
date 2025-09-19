@@ -25,21 +25,6 @@ Age(16)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # logical operator family - checks and compares if ceartain code conditions are true
 
 
