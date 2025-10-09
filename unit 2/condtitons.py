@@ -47,19 +47,17 @@ def postiveNegativecheck(number):
 
 
 
-def gradeCheck(grade):
+def gradescore(grade):
     if grade >=90:
-        print('you have an a')
-    elif grade >=80:
-        print ('you have an b')
-    elif grade >=70:
-        print ('you have an c')
-    elif grade >= 60:
-        print ('you have an d')
-    else:
+        print('you have an A')
+    elif grade >= 80:
+        print('you have a B')
+    elif grade >= 70:
+        print('you have a C')
+    elif grade <= 60:
         print('you are failing')
 
-gradeCheck(100)
+gradescore(40)
 
 
 

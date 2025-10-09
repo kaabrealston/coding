@@ -2,13 +2,13 @@
 # 1. Name and describe three (3) built-in functions in python. 
 # Please write your responses in complete sentences.
 
-'phase 1 we a describing the function adn what we want this function to do. It only runs when we call it'
-'phase 2 we are calling the function when we are ready to use it'
+"print()"
+"def()"
 
 
 # 2. What data type will the following snippet of code output?
 print(30/ 232)
-'it will output an interger data type'
+'it will output an float data type'
 
 # 3.  Identify and name the operator family each of the following
 # symbols belongs to.
@@ -16,7 +16,7 @@ print(30/ 232)
 # and 
 'logical family'
 # == 
-'assignment family'
+'comparison family'
 # > '
 'comparison family'
 
