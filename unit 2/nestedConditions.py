@@ -31,7 +31,7 @@ def sandwichStore():
     if selection == 2:
         print(" we are out of the turkey sandwich")
 
-
+sandwichStore()
 
 def atm():
     balance = 10000
@@ -60,8 +60,8 @@ def atm():
             print("your balance is:" + str(balance))
     else:
         print("sorry incorrect. ")
-        atm()
-atm()
+        #atm()
+#atm()
 
 
 
