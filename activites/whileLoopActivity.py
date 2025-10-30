@@ -31,10 +31,10 @@ def numberListLoop():
     numberInput = input("Enter a number:  ")
     usernumber = []
     while numberInput != 'quit':
-    newnumber= int(numberInput)
-    newnumber.appened(newnumber)  
-    print(newnumber)
-    usernumber = input("Enter a new number:")
+    #newnumber = int(numberInput)
+    #newnumber.appened(newnumber)  
+    #print(newnumber)
+    #usernumber = input("Enter a new number:")
 
 
 
@@ -43,17 +43,42 @@ def numberListLoop():
 
 
 
-# Activity 2
-def calculate():
+# Activity 2def calculate():
      GivenNumbers = input
      usernumbers = input('enter the beggining number')
      GivenNumbers = int(usernumbers)
 
-         
+
+
+
+#def guessingnumbergame():
+#    secret_number = random(1, 100)
+ #   while True:
+ #       if
+  #          user_guess = int(input("Guess a number between 1 and 100: "))
+   #     elif user_guess < secret_number:
+    #            print("Too low!")
+    #    elif user_guess > secret_number:
+     #           print("Too high!")
+      #  else:
+       #         print("Congratulations! You guessed the number!")
+        #        break
+         #       print("Please enter a valid integer.")
 
 
 
 
+def guessingnumbergame():
+    correctNumber = 95
+    userGuess = int(input("what is your number guess?"))
+    while userGuess != correctNumber:
+             if userGuess < correctNumber:
+                print("your guess is too low")
+             elif userGuess > correctNumber:
+                print("your guess is too high")
+                userGuess = int(input("please guess a number! "))
+    else:
+        print("congratulations you guessed the correct number!")
 
 
-
+guessingnumbergame()
