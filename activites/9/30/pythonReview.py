@@ -19,7 +19,7 @@ print(homework_done == True and classwork_done == True)
 # Create a function that will take in a string as an argument and output 
 # that string in reverse order.
 def reverse_string(text):
-   
+    
     return text[::-1]
 # hint: look into string reverse in w3schools
 
