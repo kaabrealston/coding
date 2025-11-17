@@ -1,5 +1,15 @@
 #use the sdlc steps we learned to build an simple calculator app.
 #step 1
+# i would need to create a function that can add subtract mutiple or divide.
+# then i would need to make sure that the fuction takes the user inputs and adds them or subtracts them
+# maybe even divide or mutiple them as if the user was using an actual calculator.
+
+
+
+# step 2 answer:
+
+
+
 def calculatorApp():
     print("welcome to the simple calculator app")
     print("what operation would you like to perform?")
@@ -28,10 +38,3 @@ def calculatorApp():
     else:
         print("invalid operation")
 calculatorApp()
-
-
-
-# step 2 answer:
-# i would need to create a function that can add subtract mutiple or divide.
-# then i would need to make sure that the fuction takes the user inputs and adds them or subtracts them
-# maybe even divide or mutiple them as if the user was using an actual calculator.

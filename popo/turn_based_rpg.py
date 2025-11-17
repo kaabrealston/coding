@@ -164,6 +164,15 @@ class Character:
             self.stats[itm["stat"]] += itm["amount"]
             print(f"{self.name}'s {itm['stat']} increased by {itm['amount']}!")
 
+# === Helper: Print Battle Status for Player and Enemy ===
+
+def print_status(player, enemy):
+    # Print both player and enemy health/mana
+    print("\n===== Battle Status =====")
+    print(f"{player.name} (You)    | HP: {player.stats['HP']}/{player.max_stats['HP']}   MP: {player.stats['MP']}/{player.max_stats['MP']}")
+    print(f"{enemy['name']} (Enemy) | HP: {enemy['stats']['HP']}/{enemy['stats'].get('max_HP', enemy['stats']['HP'])}   MP: {enemy['stats'].get('MP', 0)}/{enemy['stats'].get('max_MP', enemy['stats'].get('MP', 0))}")
+    print("="*30)
+
 # === Enemy Generation ===
 
 def generate_enemy(is_boss=False):
@@ -172,9 +181,10 @@ def generate_enemy(is_boss=False):
     name = base['name']
     if random.random() < 0.5:
         name += " " + random.choice(name_suffixes)
-    # Stat variation
     stats = base['stats'].copy()
-    for stat in stats:
+    # Provide MP for enemies with magic moves; else 0
+    stats["MP"] = stats.get("MP", stats.get("Magic", 0) * 4)
+    for stat in list(stats):
         if stat == "HP":
             stats[stat] += random.randint(-10, 30) if is_boss else random.randint(-5, 10)
         elif stat in ["Attack", "Magic"]:
@@ -183,6 +193,8 @@ def generate_enemy(is_boss=False):
             stats[stat] += random.randint(-1, 3)
         if stats[stat] < 1:
             stats[stat] = 1
+    stats["max_HP"] = stats["HP"]
+    stats["max_MP"] = stats.get("MP", 0)
     moves = random.sample(base['moves'], k=min(len(base['moves']), random.randint(1, len(base['moves']))))
     return {
         "name": name,
@@ -208,8 +220,8 @@ def choose_enemy():
 # === Battle System ===
 
 def player_turn(player, enemy):
+    print_status(player, enemy)
     player.display()
-    print(f"\nEnemy: {enemy['name']} HP: {enemy['stats']['HP']}")
     print("\nYour turn:")
     print("1. Use Move")
     print("2. Use Item")
@@ -279,6 +291,7 @@ def player_turn(player, enemy):
             print("Invalid choice.")
 
 def enemy_turn(enemy, player):
+    print_status(player, enemy)
     move = random.choice(enemy["moves"])
     move_info = MOVES[move]
     if move_info["mp_cost"] > 0 and enemy["stats"].get("MP", 0) < move_info["mp_cost"]:
@@ -370,7 +383,6 @@ def main():
             # Battle loop
             while player.is_alive() and enemy["stats"]["HP"] > 0:
                 player.apply_effects()
-                # Speed determines who goes first
                 if player.stats["Speed"] >= enemy["stats"]["Speed"]:
                     player_turn(player, enemy)
                     if enemy["stats"]["HP"] <= 0:
