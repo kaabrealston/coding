@@ -27,9 +27,9 @@ def rpsGame():
             print("It's a tie!")
         elif (choiceUser == 'rock' and choiceCPU == 'scissors') or (choiceUser == 'scissors' and choiceCPU == 'paper') or (choiceUser == 'paper' and choiceCPU == 'rock'):
             print("You win!")
-        else:
+        elif:
             print("Computer wins!")   
-     elif selection == 'r':
+        else selection == 'r':
 rpsGame()
        
 
